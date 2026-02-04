@@ -1,0 +1,25 @@
+<odoo>
+   <record id="followup_category" model="ir.module.category">
+       <field name="name">Follow-Up Groups</field>
+   </record>
+    <record id="followup_manager_group" model="res.groups">
+        <field name="name">followup.manager</field>
+        <field name="category_id" ref="followUps_app.followup_category"/>
+    </record>
+    <record id="followup_users_group" model="res.groups">
+        <field name="name">followup.users</field>
+        <field name="category_id" ref="followUps_app.followup_category"/>
+    </record>
+    <record id="followup_manager_rules" model="ir.rule">
+        <field name="name">followup.manager.rules</field>
+        <field name="model_id" ref="model_crm_followup"/>
+        <field name="groups" eval="[(4, ref('followup_manager_group'))]"/>
+        <field name="domain_force">[(1, "=", 1)]</field>
+    </record>
+    <record id="followup_users_rules" model="ir.rule">
+        <field name="name">followup.users.rules</field>
+        <field name="model_id" ref="model_crm_followup"></field>
+        <field name="groups" eval="[(4, ref('followup_users_group'))]"/>
+        <field name="domain_force">[("user_id", "=", user.id)]</field>
+    </record>
+</odoo>

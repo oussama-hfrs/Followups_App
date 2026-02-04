@@ -1,0 +1,99 @@
+<odoo>
+
+
+    <record id="crm_followup_view_tree" model='ir.ui.view'>
+        <field name="name"> follow up tree </field>
+        <field name="model">crm.followup</field>
+        <field name="arch" type="xml">
+            <tree decoration-danger= "state == 'missed'" decoration-success= "state == 'done'">
+                <field name="name"/>
+                <field name="is_missed" optional="hide" />
+                <field name="notes" optional="show"/>
+                <field name="planned_date"/>
+                <field name="done_date"/>
+                <field name="followup_type"/>
+                <field name="state"/>
+                <field name="lead_id" optional="hide"/>
+                <field name="tag_ids" optional="hide"/>
+                <field name="partner_id"/>
+                <field name="user_id" optional="hide"/>
+                <field name="company_id" optional="hide"/>
+                <field name="engagement_score" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="crm_followup_view_form" model='ir.ui.view'>
+        <field name="name"> follow up form </field>
+        <field name="model">crm.followup</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <header>
+                        <field name="state" widget="statusbar"/>
+                    </header>
+                    <group string="Main Informations">
+                        <field name="name" />
+                        <field name="followup_type"/>
+                        <field name="planned_date"/>
+                    </group>
+                    <group>
+                        <group string="Details And Links">
+                            <field name="notes"/>
+                            <field name="lead_id"/>
+                            <field name="partner_id"/>
+                            <field name="tag_ids" widget="many2many_tags"/>
+                        </group>
+                        <group string="Info">
+                            <field name="user_id"/>
+                            <field name="company_id"/>
+                            <field name="done_date"/>
+                            <field name="is_missed"/>
+                            <field name="engagement_score" readonly="0" force_save="1"/>
+                        </group>
+                    </group>
+                    <div style="width: 550px;">
+                        <div class="oe_chatter">
+                            <field name="message_follower_ids" widget="mail_followers"/>
+                            <field name="activity_ids" widget="mail_activity"/>
+                            <field name="message_ids" widget="mail_thread"/>
+                        </div>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="ir_cron_update_followup_state" model="ir.cron">
+        <field name="name">crm_followup: Update FollowUp State </field>
+        <field name="model_id" ref="model_crm_followup"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_update_state()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="active">True</field>
+    </record>
+
+
+    <record id='crm_followup_action' model='ir.actions.act_window'>
+        <field name='name'>follow up action</field>
+        <field name='res_model'>crm.followup</field>
+        <field name='view_mode'>tree,form</field>
+    </record>
+
+    <menuitem
+        id='followup_menu_item'
+        name='Follow-Up'
+        parent='followup_menu'
+        action='crm_followup_action'
+    />
+    <menuitem
+        id='followup_menu_item_two'
+        name='Configurations'
+        parent='followup_menu'
+        action='crm_followup_action'
+    />
+
+</odoo>

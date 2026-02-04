@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_followup_manager,access_followup,model_crm_followup,followUps_app.followup_manager_group,1,1,1,1
+access_followup_user,access_followup,model_crm_followup,followUps_app.followup_users_group,1,1,1,1
+

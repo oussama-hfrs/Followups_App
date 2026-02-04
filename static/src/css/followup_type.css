@@ -1,0 +1,24 @@
+/* Kanban badge colors for followup_type */
+o_badge_followup_type_call {
+    background-color: #1E90FF; /* Blue */
+    color: white;
+    font-weight: bold;
+}
+
+o_badge_followup_type_email {
+    background-color: #32CD32; /* Green */
+    color: white;
+    font-weight: bold;
+}
+
+o_badge_followup_type_meeting {
+    background-color: #FF8C00; /* Orange */
+    color: white;
+    font-weight: bold;
+}
+
+_badge_followup_type_whatsapp {
+    background-color: #A9A9A9; /* Gray */
+    color: white;
+    font-weight: bold;
+}

@@ -1,0 +1,16 @@
+<odoo>
+    <menuitem
+        id='followup_root_menu'
+        name='Follow-Ups'
+        action='followUps_app.crm_followup_action_kanban'
+    />
+
+     <menuitem
+        id='followup_menu'
+        name='Follow-Ups'
+        parent='followup_root_menu'
+        sequence="20"
+    />
+
+
+</odoo>
